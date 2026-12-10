@@ -1,7 +1,3 @@
-# Ambiente virtual (cada um cria o seu)
-.venv/
-venv/
-
 # Banco de dados local (cada um tem os seus gastos)
 *.db
 

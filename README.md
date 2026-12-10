@@ -15,15 +15,10 @@ Site em **Python (Flask) + HTML + CSS** que salva gastos num banco **SQLite**.
 git clone https://github.com/USUARIO/controle-de-gastos.git
 cd controle-de-gastos
 
-# 2. Crie e ative o ambiente virtual
-python -m venv .venv
-.venv\Scripts\activate        # Windows
-# source .venv/bin/activate   # Mac / Linux
-
-# 3. Instale as dependências
+# 2. Instale as dependências
 pip install -r requirements.txt
 
-# 4. Rode o site
+# 3. Rode o site
 python app.py
 ```
 
