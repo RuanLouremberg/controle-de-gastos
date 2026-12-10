@@ -1,0 +1,29 @@
+{% extends "base.html" %}
+
+{% block titulo %}Novo gasto{% endblock %}
+
+{% block conteudo %}
+<section class="cartao">
+    <h1>Cadastrar gasto</h1>
+
+    <form method="post" action="{{ url_for('cadastrar_gasto') }}">
+        <label for="descricao">Descrição</label>
+        <input id="descricao" type="text" name="descricao" placeholder="Ex.: Lanche na escola" required>
+
+        <label for="categoria">Categoria</label>
+        <select id="categoria" name="categoria">
+            {% for categoria in categorias %}
+                <option>{{ categoria }}</option>
+            {% endfor %}
+        </select>
+
+        <label for="valor">Valor (R$)</label>
+        <input id="valor" type="number" name="valor" step="0.01" min="0.01" placeholder="0,00" required>
+
+        <label for="data">Data</label>
+        <input id="data" type="date" name="data" value="{{ hoje }}" required>
+
+        <button type="submit">Salvar gasto</button>
+    </form>
+</section>
+{% endblock %}

@@ -1,0 +1,114 @@
+/* Variáveis: troque a cor aqui e muda no site inteiro */
+:root {
+    --fundo: #f1f3f8;
+    --texto: #2b2d42;
+    --principal: #4a4e8f;
+    --destaque: #6c70b8;
+    --borda: #d8dbe8;
+    --sucesso: #2e7d4f;
+    --erro: #b3261e;
+}
+
+* { box-sizing: border-box; }
+
+body {
+    margin: 0;
+    background: var(--fundo);
+    color: var(--texto);
+    font-family: system-ui, sans-serif;
+}
+
+/* Barra do topo com flexbox: logo na esquerda, links na direita */
+.topo {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+    padding: 14px 24px;
+    background: var(--principal);
+    color: white;
+}
+
+.topo nav { display: flex; gap: 16px; }
+.topo a { color: white; text-decoration: none; }
+.topo a:hover { text-decoration: underline; }
+
+main {
+    max-width: 760px;
+    margin: 32px auto;
+    padding: 0 16px;
+}
+
+.cartao {
+    background: white;
+    border-radius: 12px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+    border-top: 6px solid var(--destaque);
+    padding: 20px 24px;
+}
+
+h1 { margin-top: 0; color: var(--principal); }
+
+/* Formulário */
+label { display: block; font-weight: 600; margin-top: 12px; }
+
+input, select {
+    display: block;
+    width: 100%;
+    margin-top: 4px;
+    padding: 10px;
+    font: inherit;
+    border: 1px solid var(--borda);
+    border-radius: 6px;
+}
+
+button {
+    margin-top: 20px;
+    background: var(--destaque);
+    color: white;
+    border: 0;
+    padding: 10px 18px;
+    border-radius: 6px;
+    font: inherit;
+    cursor: pointer;
+}
+
+button:hover { background: var(--principal); }
+
+/* Tabela */
+table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+th, td {
+    padding: 10px 8px;
+    text-align: left;
+    border-bottom: 1px solid var(--borda);
+}
+
+th { background: var(--fundo); }
+tbody tr:hover { background: #f7f8fc; }
+tfoot td { font-weight: 700; border-bottom: 0; }
+
+.numero { text-align: right; white-space: nowrap; }
+
+.etiqueta {
+    background: var(--fundo);
+    border-radius: 999px;
+    padding: 2px 10px;
+    font-size: 0.85em;
+}
+
+/* Mensagens do flash() */
+.aviso { padding: 10px 14px; border-radius: 6px; color: white; }
+.aviso.sucesso { background: var(--sucesso); }
+.aviso.erro { background: var(--erro); }
+
+.vazio { color: #666; }
+
+/* Em telas pequenas a tabela ganha rolagem lateral em vez de quebrar a página */
+@media (max-width: 560px) {
+    .cartao { overflow-x: auto; }
+}

@@ -1,0 +1,40 @@
+{% extends "base.html" %}
+
+{% block titulo %}Meus gastos{% endblock %}
+
+{% block conteudo %}
+<section class="cartao">
+    <h1>Meus gastos</h1>
+
+    {% if gastos %}
+        <table>
+            <thead>
+                <tr>
+                    <th>Data</th>
+                    <th>Descrição</th>
+                    <th>Categoria</th>
+                    <th class="numero">Valor</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for gasto in gastos %}
+                <tr>
+                    <td>{{ gasto["data"].split("-") | reverse | join("/") }}</td>
+                    <td>{{ gasto["descricao"] }}</td>
+                    <td><span class="etiqueta">{{ gasto["categoria"] }}</span></td>
+                    <td class="numero">R$ {{ "%.2f" | format(gasto["valor"]) }}</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+            <tfoot>
+                <tr>
+                    <td colspan="3">Total ({{ gastos | length }} gastos)</td>
+                    <td class="numero">R$ {{ "%.2f" | format(total) }}</td>
+                </tr>
+            </tfoot>
+        </table>
+    {% else %}
+        <p class="vazio">Nenhum gasto ainda. <a href="{{ url_for('inicio') }}">Cadastre o primeiro!</a></p>
+    {% endif %}
+</section>
+{% endblock %}
